@@ -1,0 +1,54 @@
+# SpikingNetwork
+
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
+
+**Module:** `src/engine.rs`
+
+## Construction
+
+```rust
+SpikingNetwork::new()  // 16 LIF, 5 Izh, NUM_INPUT_CHANNELS (16)
+SpikingNetwork::with_dimensions(num_lif, num_izh, num_channels)
+```
+
+## Step
+
+```rust
+pub fn step(
+    &mut self,
+    stimuli: &[f32],
+    modulators: &NeuroModulators,
+) -> Result<Vec<usize>, StepError>
+```
+
+| Success | `Ok(indices)` of neurons that spiked this step |
+| Error | `StepError::InputLenMismatch { expected, got }` |
+
+## Accessors
+
+- `get_membrane_potentials()` / `get_thresholds()`  
+- `reset()`  
+
+## Constants
+
+- `NUM_INPUT_CHANNELS = 16` (default channel count)  
+- Internal `WEIGHT_BUDGET` for per-neuron weight normalization  
+
+## Related
+
+- [Neuron Models](Neuron-Models)
+- [Neuromodulators](Neuromodulators)
+- [Plasticity](Plasticity)
+
+
+---
+
+*Last updated: July 29, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `67c1573` (main, v0.5.0)*
+*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
+

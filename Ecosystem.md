@@ -1,0 +1,32 @@
+# Ecosystem
+
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
+
+| Package | Relation to neuromod |
+|---------|----------------------|
+| **neuromod** (this) | Core neuron dynamics + modulators + STDP primitives |
+| **axon-encoder** | Sensory continuous→spikes |
+| **synaptic-mesh** | Topology / delays (no neuromod Cargo dep either way by design) |
+| **limbic-critic** | Reward / critic mapping |
+| **plasticity-lab** | Training orchestration (consumer) |
+| **thalamic-relay** | Telemetry + steps neuromod SNN |
+| **brainstem-daemon** | Runtime host |
+| **silicon-bridge / silicon-hdl** | Host export / FPGA RTL |
+| **SynapticDistill.jl** | Julia training glue (inject models) |
+
+## Related
+
+- [Ecosystem Boundaries](Ecosystem-Boundaries)
+
+
+---
+
+*Last updated: July 29, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `67c1573` (main, v0.5.0)*
+*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
+
