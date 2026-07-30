@@ -45,17 +45,24 @@ src/
 └── rm_stdp.rs          # R-STDP / eligibility
 ```
 
+## Planning docs (in-repo)
+
+- [Boundary matrix](https://github.com/Limen-Neural/neuromod/blob/main/docs/neuromod-boundary-matrix.md)
+- [Org modularization](https://github.com/Limen-Neural/neuromod/blob/main/docs/org-modularization.md)
+- [ADR 001 — traits in neuromod](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/001-traits-in-neuromod.md)
+
 ## Related
 
 - [Ecosystem Boundaries](Ecosystem-Boundaries)
 - [SpikingNetwork](SpikingNetwork)
+- [Release Notes](Release-Notes)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
 

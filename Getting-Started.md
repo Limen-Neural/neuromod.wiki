@@ -7,6 +7,8 @@
 
 ## Install
 
+Requires **Rust 1.97.1+** (MSRV).
+
 ```toml
 [dependencies]
 neuromod = "0.5.0"
@@ -15,8 +17,13 @@ neuromod = "0.5.0"
 
 ```bash
 cargo test
+cargo test --all-features
 cargo run --example basic
 cargo run --example rstdp_demo
+cargo run --example basic_lif
+cargo run --example hebbian_learning
+# optional:
+# SENTRY_DSN=... SENTRY_ENVIRONMENT=development cargo run --example sentry --features sentry
 ```
 
 ## Default network
@@ -33,6 +40,8 @@ let spikes = network.step(&stimuli, &modulators).unwrap(); // indices that fired
 ## Dynamic dimensions
 
 ```rust
+use neuromod::{NeuroModulators, SpikingNetwork};
+
 let mut network = SpikingNetwork::with_dimensions(518, 5, 518);
 let stimuli = vec![0.25_f32; 518];
 let spikes = network.step(&stimuli, &NeuroModulators::default()).unwrap();
@@ -42,18 +51,48 @@ let spikes = network.step(&stimuli, &NeuroModulators::default()).unwrap();
 
 `step` requires `stimuli.len() == num_channels` or returns `StepError::InputLenMismatch { expected, got }`.
 
+## Neuromodulators (0.5.0 API)
+
+```rust
+use neuromod::{
+    apply_neuromodulation, GenericReward, NeuroModulators, Observation, SignalProfile, UnitReward,
+};
+
+let profile = SignalProfile::default();
+let mut mods = NeuroModulators::from_signals(&profile, 0.2, 0.1, 0.8, 0.9);
+mods.add_reward(0.2);
+mods.add_norepinephrine(0.1); // renamed from add_stress in 0.5.0
+mods.boost_focus(0.3);
+mods.add_serotonin(0.4);
+mods.decay();
+
+let reward = UnitReward;
+let obs = Observation::from_slice(&[0.5, 0.7]);
+mods.apply_reward(&reward, &obs);
+
+let mut weights = vec![1.0, 0.8];
+let mut thresholds = vec![0.20, 0.25];
+apply_neuromodulation(&mods, &mut weights, &mut thresholds);
+```
+
+For legacy hardware-calibrated signal mapping: `SignalProfile::hardware_calibrated()`.
+
+## Breaking changes from 0.4
+
+See [Release Notes](Release-Notes) — field removals (`cortisol` / `tempo` / `aux_dopamine`), `from_signals` + `SignalProfile`, `add_stress` → `add_norepinephrine`.
+
 ## Next
 
 - [SpikingNetwork](SpikingNetwork)
 - [Neuron Models](Neuron-Models)
 - [Neuromodulators](Neuromodulators)
+- [Release Notes](Release-Notes)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
-
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*

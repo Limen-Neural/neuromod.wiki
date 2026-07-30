@@ -26,9 +26,9 @@ Canonical models included in-crate (balance of efficiency vs biophysics):
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
 

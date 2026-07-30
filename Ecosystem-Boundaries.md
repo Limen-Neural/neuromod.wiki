@@ -5,8 +5,16 @@
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
 
-Canonical: [docs/neuromod-boundary-matrix.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/neuromod-boundary-matrix.md) (LIM-9).  
+Canonical: [docs/neuromod-boundary-matrix.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/neuromod-boundary-matrix.md) (LIM-9 / #11 / #25).  
 Also: [org-modularization.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/org-modularization.md), [ADR 001](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/001-traits-in-neuromod.md) (shared traits live here).
+
+## Layer role
+
+| Layer | Responsibility | Examples |
+|-------|----------------|----------|
+| **Core library** | Dynamics, modulators, plasticity primitives | **neuromod** |
+| **Supervisor / app** | Encoding, topology, training, IPC, daemon, reward | axon-encoder, synaptic-mesh, plasticity-lab, corpus-ipc, brainstem-daemon, thalamic-relay, limbic-critic |
+| **Deployment / hardware** | Export, fixed-point, UART, HDL | silicon-bridge, silicon-hdl, Spikenaut-Hardware |
 
 ## Owns
 
@@ -14,6 +22,7 @@ Also: [org-modularization.md](https://github.com/Limen-Neural/neuromod/blob/main
 - `SpikingNetwork` / `StepError`
 - `NeuroModulators`, `SignalProfile`, `Observation`, `GenericReward`, `UnitReward`, `apply_neuromodulation`
 - Classical STDP + R-STDP primitives (`EligibilityTrace`, `RmStdpConfig`, …)
+- Domain-agnostic contracts for downstream integration
 
 ## Does not own
 
@@ -31,22 +40,27 @@ Also: [org-modularization.md](https://github.com/Limen-Neural/neuromod/blob/main
 | Kinetic continuous features | kinetic-signals |
 | Energy ledger | metabolic-ledger |
 | Telemetry relay | thalamic-relay |
+| Tensor / MoE extraction | cortex-tensor / engram-parser |
 
 ## Allowed deps
 
-`serde`, `rand`, optional `sentry` (feature-gated). **No** tokio/network/hardware crates.
+`serde`, `rand`, optional `sentry` (feature-gated — intentional exception to “no I/O”). **No** tokio/network/hardware crates, no domain reward/env impls, no training frameworks.
+
+## Domain leaks (0.5.0)
+
+Historical “spikenaut” / mining / HFT naming cleaned in **0.5.0**. `GenericReward` + `UnitReward` stay minimal; real reward logic belongs in limbic-critic or domain adapters.
 
 ## Related
 
 - [Ecosystem](Ecosystem)
 - [Architecture](Architecture)
+- [Release Notes](Release-Notes)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
-
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*

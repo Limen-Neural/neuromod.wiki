@@ -11,31 +11,37 @@
 
 Pre-before-post → LTP; post-before-pre → LTD (standard timing rules).
 
+Example: `cargo run --example hebbian_learning`.
+
 ## Reward-modulated STDP (R-STDP)
 
 **Module:** `rm_stdp`
 
 | Symbol | Role |
 |--------|------|
-| `EligibilityTrace` | Trace state |
+| `EligibilityTrace` | Standalone eligibility / credit buffer (not auto-wired into engine `apply_stdp`) |
 | `RmStdpConfig` | Config |
 | `RM_STDP_TAU_PLUS/MINUS` | Time constants (default 20) |
 | `RM_STDP_A_PLUS/MINUS` | Amplitudes (0.01 / 0.012) |
 | `RM_STDP_W_MIN/MAX` | Weight clamps |
 
-Engine STDP paths are influenced by modulator state (e.g. dopamine gating) during `step`.
+`EligibilityTrace::decay` is unit-tested (coverage added post-0.5.0 tag in #62).
+
+Engine STDP paths during `step` are influenced by modulator state (e.g. dopamine gating). Full training loops live in **plasticity-lab** / **SynapticDistill.jl** — neuromod only provides primitives.
+
+Example: `cargo run --example rstdp_demo`.
 
 ## Related
 
 - [SpikingNetwork](SpikingNetwork)
 - [Neuromodulators](Neuromodulators)
+- [Ecosystem Boundaries](Ecosystem-Boundaries)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
-
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*

@@ -5,7 +5,7 @@
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
 
-Criterion benches (`harness = false`):
+Criterion benches — **every** `[[bench]]` must use `harness = false` (fixed in #62; guarded by `REVIEW.md`). With `harness = true`, Cargo’s default libtest harness stays attached and `cargo bench` silently reports `running 0 tests`.
 
 | Bench | File |
 |-------|------|
@@ -17,21 +17,26 @@ Criterion benches (`harness = false`):
 ```bash
 cargo bench --bench neuron_bench
 cargo bench --bench stdp_bench
-# etc.
+cargo bench --bench memory_bench
+cargo bench --bench modulation_bench
+cargo bench --no-run   # compile-only check
 ```
 
-See `benches/README.md` in the repo.
+Notes:
+
+- Run via terminal / Cargo, not an IDE “Run Test” gutter action on Criterion targets (`benches/README.md`).
+- Explicit `[profile.bench]` inherits `release` so Criterion uses the same LTO/codegen as release builds.
 
 ## Related
 
 - [CI and Quality](CI-and-Quality)
+- [Release Notes](Release-Notes)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
-
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*

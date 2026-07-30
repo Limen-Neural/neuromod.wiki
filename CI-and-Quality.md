@@ -9,35 +9,52 @@
 
 | Workflow | Role |
 |----------|------|
-| `ci.yml` | Build / test core gate |
-| `coverage.yml` | Codecov |
-| `audit.yml` | Dependency audit |
+| `ci.yml` | Core gate: fmt, clippy, build, tests (`cargo-nextest`), feature matrix (`cargo-hack`), domain-agnostic docs check; rust-cache + paths-filter |
+| `coverage.yml` | Codecov via `cargo-llvm-cov` + Test Analytics (JUnit / nextest) |
+| `audit.yml` | `rustsec/audit-check` + Trivy |
 | `codeql.yml` | CodeQL |
-| `docker.yml` | Container |
-| `qodana_code_quality.yml` | Qodana |
-| `reviewdog.yml` | Review dog |
-| `sentry-release.yml` | Sentry release on tags |
+| `docker.yml` | Container image |
+| `qodana_code_quality.yml` | JetBrains Qodana (PR/push to `main`, `releases/*`) |
+| `reviewdog.yml` | Inline PR comments (clippy / rustfmt) |
+| `sentry-release.yml` | Sentry release on `v*` tags + `workflow_dispatch` (`neuromod@{version}`) |
+
+Dependabot covers Cargo, Actions, and Docker (`.github/dependabot.yml`).
 
 ## Local quality
 
 ```bash
 cargo fmt --check
 cargo clippy --all-targets --all-features -- -D warnings
-cargo test
-cargo test --features sentry
+cargo test --all-features
+cargo hack check --feature-powerset --exclude-no-default-features --keep-going
+cargo bench --no-run
+
+# Coverage (matches CI)
+cargo install cargo-llvm-cov
+cargo llvm-cov --all-features --lcov --output-path lcov.info
+```
+
+See also `REVIEW.md` and `CLAUDE.md` in the package for agent / PR gates (including Criterion `harness = false` regression guard).
+
+## Docker
+
+```bash
+docker build -t neuromod:runtime .
+docker run --rm neuromod:runtime ls /usr/local/bin
+docker build --target builder -t neuromod:builder .
 ```
 
 ## Related
 
 - [Sentry](Sentry)
 - [Benchmarks](Benchmarks)
+- [Release Notes](Release-Notes)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
-
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*

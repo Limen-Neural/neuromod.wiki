@@ -7,6 +7,8 @@
 
 **In-crate:** `PoissonEncoder` lives in `src/lif.rs` as a lightweight helper for rate→spikes inside neuromod demos.
 
+As of #62 (on main after `v0.5.0` tag): full-intensity (probability **1.0**) and zero-intensity (**0.0**) paths are **deterministic** — they no longer depend on floating-point RNG bounds (avoids flaky all-ones / all-zeros encoding).
+
 **Org boundary:** Full sensory encoding suite (`Encoder` trait, Rate/Delta/Population/…) is owned by **[axon-encoder](https://github.com/Limen-Neural/axon-encoder)**. Prefer axon-encoder for production sensory pipelines; use neuromod’s Poisson helper only when staying inside this crate’s examples/engine context.
 
 ## Related
@@ -17,9 +19,9 @@
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
 

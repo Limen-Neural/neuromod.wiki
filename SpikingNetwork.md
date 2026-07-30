@@ -37,18 +37,21 @@ pub fn step(
 - `NUM_INPUT_CHANNELS = 16` (default channel count)  
 - Internal `WEIGHT_BUDGET` for per-neuron weight normalization  
 
+Public re-exports: `SpikingNetwork`, `StepError` from `neuromod::engine` via crate root.
+
 ## Related
 
 - [Neuron Models](Neuron-Models)
 - [Neuromodulators](Neuromodulators)
 - [Plasticity](Plasticity)
+- [Architecture](Architecture)
 
 
 ---
 
-*Last updated: July 29, 2026*
+*Last updated: July 30, 2026*
 *Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `67c1573` (main, v0.5.0)*
+*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `67c1573`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
 
