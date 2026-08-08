@@ -9,7 +9,7 @@ Optional runtime feature (not in default build):
 
 ```toml
 [dependencies]
-neuromod = { version = "0.5.0", features = ["sentry"] }
+neuromod = { version = "0.5.1", features = ["sentry"] }
 ```
 
 Uses the `sentry` crate with **rustls** transport (feature-gated). Prefer env-based DSN configuration in applications — **do not commit secrets**.
@@ -47,8 +47,8 @@ Badge / dashboard: https://codecov.io/gh/Limen-Neural/neuromod
 
 ---
 
-*Last updated: July 30, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
+*Last updated: August 8, 2026*
+*Updated by: Grok Build: Grok 4.5 (high)*
+*Package tip reference: `37b0625` (main @ 0.5.1; tag v0.5.1 = `37b0625`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `37b0625`*

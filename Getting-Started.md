@@ -11,8 +11,8 @@ Requires **Rust 1.97.1+** (MSRV).
 
 ```toml
 [dependencies]
-neuromod = "0.5.0"
-# optional: neuromod = { version = "0.5.0", features = ["sentry"] }
+neuromod = "0.5.1"
+# optional: neuromod = { version = "0.5.1", features = ["sentry"] }
 ```
 
 ```bash
@@ -27,6 +27,8 @@ cargo run --example hebbian_learning
 ```
 
 ## Default network
+
+`SpikingNetwork` integrates **LIF + Izhikevich** only (default: 16 LIF, 5 Izh, 16 channels).
 
 ```rust
 use neuromod::{NeuroModulators, SpikingNetwork};
@@ -51,7 +53,7 @@ let spikes = network.step(&stimuli, &NeuroModulators::default()).unwrap();
 
 `step` requires `stimuli.len() == num_channels` or returns `StepError::InputLenMismatch { expected, got }`.
 
-## Neuromodulators (0.5.0 API)
+## Neuromodulators (0.5.0+ API)
 
 ```rust
 use neuromod::{
@@ -91,8 +93,8 @@ See [Release Notes](Release-Notes) — field removals (`cortisol` / `tempo` / `a
 
 ---
 
-*Last updated: July 30, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
+*Last updated: August 8, 2026*
+*Updated by: Grok Build: Grok 4.5 (high)*
+*Package tip reference: `37b0625` (main @ 0.5.1; tag v0.5.1 = `37b0625`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `37b0625`*

@@ -5,30 +5,30 @@
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
 
-Canonical models included in-crate (balance of efficiency vs biophysics):
+Models included in-crate (balance of efficiency vs biophysics):
 
-| Model | Type | Notes |
-|-------|------|--------|
-| **Lapicque** | `LapicqueNeuron` | Classic integrate-and-fire |
-| **LIF** | `LifNeuron` | Fast leaky IF; default engine bank |
-| **GIF** | `GifNeuron` | Generalized IF with adaptation |
-| **Izhikevich** | `IzhikevichNeuron` | Two-variable; regular-spiking ctor used in engine bank |
-| **FitzHugh–Nagumo** | `FitzHughNagumoNeuron` | Reduced biophysical oscillator |
-| **Hodgkin–Huxley** | `HodgkinHuxleyNeuron` | Ion-channel gold standard |
+| Model | Type | Role |
+|-------|------|------|
+| **LIF** | `LifNeuron` | Primary **engine** bank |
+| **Izhikevich** | `IzhikevichNeuron` | Secondary **engine** bank (regular-spiking ctor) |
+| **Lapicque** | `LapicqueNeuron` | Standalone classic integrate-and-fire |
+| **GIF** | `GifNeuron` | Standalone generalized IF with adaptation |
+| **FitzHugh–Nagumo** | `FitzHughNagumoNeuron` | Standalone reduced biophysical oscillator |
+| **Hodgkin–Huxley** | `HodgkinHuxleyNeuron` | Standalone ion-channel model (mammalian gating fix in **0.5.1**) |
 
-`SpikingNetwork` steps **LIF + Izhikevich** banks by default; other models are available for custom stacks.
+`SpikingNetwork` steps **LIF + Izhikevich** banks only. Lapicque, GIF, FHN, and HH are **not** alternate banks inside the engine — use them directly for research/composition. `HebbianIzhikevichNetwork` is a small classical-STDP helper separate from `SpikingNetwork`.
 
 ## Related
 
 - [SpikingNetwork](SpikingNetwork)
+- [Release Notes](Release-Notes)
 - Cubic pages: page-lif, page-izhikevich, page-gif, page-fhn, page-hh
 
 
 ---
 
-*Last updated: July 30, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `553cc8e` (main @ 0.5.0 + post-tag; tag v0.5.0 = `67c1573`)*
+*Last updated: August 8, 2026*
+*Updated by: Grok Build: Grok 4.5 (high)*
+*Package tip reference: `37b0625` (main @ 0.5.1; tag v0.5.1 = `37b0625`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `553cc8e`*
-
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `37b0625`*
