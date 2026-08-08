@@ -5,7 +5,7 @@
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
 
-Wiki map for **Limen-Neural/neuromod**, grounded in package **main** @ `37b0625` (crate **0.5.1**; tag `v0.5.1` = `37b0625`).
+Wiki map for **Limen-Neural/neuromod**, grounded in package **main** @ `e59faf1` (crate **0.5.1**; tag `v0.5.1` = `37b0625`).
 
 ## Dual outline sources
 
@@ -51,6 +51,6 @@ See [Home](Home) start table.
 
 *Last updated: August 8, 2026*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `37b0625` (main @ 0.5.1; tag v0.5.1 = `37b0625`)*
+*Package tip reference: `e59faf1` (main @ 0.5.1 + #91; tag v0.5.1 = `37b0625`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `37b0625`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `e59faf1`*

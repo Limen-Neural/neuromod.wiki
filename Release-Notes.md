@@ -5,7 +5,7 @@
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
 
-Grounded in package **main** @ `37b0625` and tag **[v0.5.1](https://github.com/Limen-Neural/neuromod/releases/tag/v0.5.1)** (`37b0625`).  
+Grounded in package **main** @ `e59faf1` and tag **[v0.5.1](https://github.com/Limen-Neural/neuromod/releases/tag/v0.5.1)** (`37b0625`).  
 Canonical changelog: [CHANGELOG.md](https://github.com/Limen-Neural/neuromod/blob/main/CHANGELOG.md).
 
 | Pin | Value |
@@ -16,7 +16,7 @@ Canonical changelog: [CHANGELOG.md](https://github.com/Limen-Neural/neuromod/blo
 | License | **MIT OR Apache-2.0** (dual; GPL removed in 0.5.0) |
 | docs.rs | https://docs.rs/neuromod |
 | Tag commit | `37b0625` (`v0.5.1`) |
-| Wiki tip (main) | `37b0625` |
+| Wiki tip (main) | `e59faf1` |
 
 ## [0.5.1] — 2026-08-08
 
@@ -31,6 +31,7 @@ Trust & packaging honesty + Hodgkin–Huxley hygiene.
 - `src/lif.rs`: shortened Poisson-spike generation comment.
 - `tests/sentry_integration.rs`: trimmed redundant feature-gate prose.
 - Tag tip also includes post-merge Actions dependency group bump (#87).
+- **#91** (on `main` after the tag, tip `e59faf1`): untrack committed cubic AI wiki (`.cubic/`), gitignore + crate exclude — docs SoT is rustdoc / README / `docs/` (+ this GitHub Wiki). Removes the frozen **0.5.0** cubic pages that were still in the code repo tree.
 
 ### Fixed
 
@@ -106,6 +107,6 @@ assert!(mods.is_aroused() || !mods.is_aroused()); // not is_stressed
 
 *Last updated: August 8, 2026*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `37b0625` (main @ 0.5.1; tag v0.5.1 = `37b0625`)*
+*Package tip reference: `e59faf1` (main @ 0.5.1 + #91; tag v0.5.1 = `37b0625`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `37b0625`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `e59faf1`*
