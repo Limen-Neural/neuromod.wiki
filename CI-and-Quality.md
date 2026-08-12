@@ -9,14 +9,15 @@
 
 | Workflow | Role |
 |----------|------|
-| `ci.yml` | Core gate: fmt, clippy, build, tests (`cargo-nextest`), feature matrix (`cargo-hack`), domain-agnostic docs check; rust-cache + paths-filter |
-| `coverage.yml` | Codecov via `cargo-llvm-cov` + Test Analytics (JUnit / nextest) |
+| `ci.yml` | Core gate: **Linux / macOS / Windows** matrix for build, clippy, tests; Linux-only fmt, cargo-hack feature powerset, domain-agnostic docs check; rust-cache + paths-filter for nextest/hack |
+| `coverage.yml` | Codecov via `cargo-llvm-cov` + Test Analytics (JUnit / nextest); uses repo `CODECOV_TOKEN` (tokenless fails HTTP 400); `fail_ci_if_error: false` so upload is non-blocking |
 | `audit.yml` | `rustsec/audit-check` + Trivy |
 | `codeql.yml` | CodeQL |
-| `docker.yml` | Container image |
+| `docker.yml` | Dual-push example runtime image to **Docker Hub** and **GHCR** on `main`; PR job verifies example binaries in the image |
 | `qodana_code_quality.yml` | JetBrains Qodana (PR/push to `main`, `releases/*`) |
 | `reviewdog.yml` | Inline PR comments (clippy / rustfmt) |
-| `sentry-release.yml` | Sentry release on `v*` tags + `workflow_dispatch` (`neuromod@{version}`) |
+
+There is **no** `sentry-release.yml` as of **0.5.2** (removed with the optional library Sentry feature).
 
 Dependabot covers Cargo, Actions, and Docker (`.github/dependabot.yml`).
 
@@ -34,9 +35,11 @@ cargo install cargo-llvm-cov
 cargo llvm-cov --all-features --lcov --output-path lcov.info
 ```
 
-See also `REVIEW.md` and `CLAUDE.md` in the package for agent / PR gates (including Criterion `harness = false` regression guard).
+See also `REVIEW.md` and `CLAUDE.md` in the package for agent / PR gates (including Criterion `harness = false` regression guard and MSRV pin-drift checks).
 
 ## Docker
+
+Local build:
 
 ```bash
 docker build -t neuromod:runtime .
@@ -44,17 +47,33 @@ docker run --rm neuromod:runtime ls /usr/local/bin
 docker build --target builder -t neuromod:builder .
 ```
 
+Published images (on `main` after tag / dual-push):
+
+```bash
+# Docker Hub
+docker pull pelon23/neuromod:latest
+
+# GitHub Container Registry
+docker pull ghcr.io/limen-neural/neuromod:latest
+```
+
+Tags typically include full SHA, crate version `X.Y.Z`, and `latest`. Package visibility on GHCR may need org settings for public pulls.
+
+## Codecov
+
+Dashboard: https://codecov.io/gh/Limen-Neural/neuromod
+
 ## Related
 
-- [Sentry](Sentry)
+- [Sentry](Sentry) — app-owned observability (not a library feature)
 - [Benchmarks](Benchmarks)
 - [Release Notes](Release-Notes)
 
 
 ---
 
-*Last updated: August 8, 2026*
+*Last updated: August 12, 2026*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `e59faf1` (main @ 0.5.1 + #91; tag v0.5.1 = `37b0625`)*
+*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `e59faf1`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*

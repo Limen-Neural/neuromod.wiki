@@ -7,13 +7,14 @@
 
 ## Install
 
-Requires **Rust 1.97.1+** (MSRV).
+Requires **Rust 1.97.1+** (MSRV; pinned in `rust-toolchain.toml`).
 
 ```toml
 [dependencies]
-neuromod = "0.5.1"
-# optional: neuromod = { version = "0.5.1", features = ["sentry"] }
+neuromod = "0.5.2"
 ```
+
+There is **no** optional `sentry` Cargo feature as of **0.5.2**. For error monitoring, depend on the `sentry` crate in your application binary — see [Sentry](Sentry).
 
 ```bash
 cargo test
@@ -22,8 +23,6 @@ cargo run --example basic
 cargo run --example rstdp_demo
 cargo run --example basic_lif
 cargo run --example hebbian_learning
-# optional:
-# SENTRY_DSN=... SENTRY_ENVIRONMENT=development cargo run --example sentry --features sentry
 ```
 
 ## Default network
@@ -93,8 +92,8 @@ See [Release Notes](Release-Notes) — field removals (`cortisol` / `tempo` / `a
 
 ---
 
-*Last updated: August 8, 2026*
+*Last updated: August 12, 2026*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `e59faf1` (main @ 0.5.1 + #91; tag v0.5.1 = `37b0625`)*
+*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `e59faf1`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*

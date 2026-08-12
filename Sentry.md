@@ -1,54 +1,43 @@
-# Sentry
+# Sentry / Observability
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
 
-Optional runtime feature (not in default build):
+As of **0.5.2**, **neuromod does not ship a `sentry` Cargo feature**, example, integration test, or Sentry release workflow. Earlier 0.5.x releases had an optional library feature; that path was removed so the core stays a pure computation crate (#88, #78).
+
+## Application-owned Sentry
+
+If a downstream binary needs error monitoring, depend on the [`sentry`](https://crates.io/crates/sentry) crate **in the application**, not on neuromod:
 
 ```toml
+# in your binary crate — not neuromod
 [dependencies]
-neuromod = { version = "0.5.1", features = ["sentry"] }
+sentry = "0.49"  # pin as appropriate
+neuromod = "0.5.2"
 ```
 
-Uses the `sentry` crate with **rustls** transport (feature-gated). Prefer env-based DSN configuration in applications — **do not commit secrets**.
+Prefer env-based DSN configuration (`SENTRY_DSN`, environment, release) and **do not commit secrets**.
 
-## Local example
-
-```bash
-SENTRY_DSN=... SENTRY_ENVIRONMENT=development cargo run --example sentry --features sentry
-```
-
-Example: `examples/sentry.rs`. On main since #62:
-
-- Sets `environment` from `SENTRY_ENVIRONMENT` (default `development`)
-- Drops the noisy info-level `capture_message` probe
-- Compatible with current `ClientOptions` builder patterns
-
-## Releases (CI)
-
-Workflow: `.github/workflows/sentry-release.yml`
-
-- Creates a Sentry release when a **`v*`** tag is pushed (and via `workflow_dispatch`)
-- Release name: `neuromod@{version}`
-- Project slug: `rust` (see workflow secrets / env)
-
-## Codecov
+## Coverage (not Sentry)
 
 Coverage is separate from Sentry — see [CI and Quality](CI-and-Quality) and the README Observability section.  
 Badge / dashboard: https://codecov.io/gh/Limen-Neural/neuromod
+
+CI uploads use a repo `CODECOV_TOKEN` secret (tokenless upload returns HTTP 400 for this org). Coverage failures do not block the main gate.
 
 ## Related
 
 - [CI and Quality](CI-and-Quality)
 - [Release Notes](Release-Notes)
+- [Getting Started](Getting-Started)
 
 
 ---
 
-*Last updated: August 8, 2026*
+*Last updated: August 12, 2026*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `e59faf1` (main @ 0.5.1 + #91; tag v0.5.1 = `37b0625`)*
+*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
 *Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `e59faf1`*
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*
