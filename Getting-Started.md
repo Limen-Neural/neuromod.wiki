@@ -11,7 +11,7 @@ Requires **Rust 1.98.1+** (MSRV; pinned in `rust-toolchain.toml`, `Cargo.toml` `
 neuromod = "0.6.0"
 ```
 
-> The `0.6.0` tag hasn't landed yet: until it reaches crates.io, the newest *published* release is `0.5.2` (which predates the wired R-STDP API). Depend on the git repository if you need `0.6.0` APIs before the release.
+> `0.6.0` is the newest *published* release on [crates.io](https://crates.io/crates/neuromod) (published 2026-09-17). `0.5.2` predates the wired R-STDP API — prefer `0.6.0` for new work.
 
 There is **no** optional `sentry` Cargo feature as of **0.6.0**. For error monitoring, depend on the `sentry` crate in your application binary — see [Sentry](Sentry).
 

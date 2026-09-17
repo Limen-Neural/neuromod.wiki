@@ -14,7 +14,7 @@ Canonical changelog: [CHANGELOG.md](https://github.com/Limen-Neural/neuromod/blo
 | docs.rs | https://docs.rs/neuromod |
 | Wiki tip (main) | `1067c17` |
 
-> The `0.6.0` tag hasn't landed yet — until it does, the newest *published* crates.io / GitHub release is `0.5.2`. The `0.6.0` APIs exist on `main`; depend on the git repository to use them early.
+> `0.6.0` is published on [crates.io](https://crates.io/crates/neuromod) (2026-09-17) — it is the newest release. The `0.6.0` APIs below are the current stable API.
 
 ## [0.6.0] — 2026-08-29
 

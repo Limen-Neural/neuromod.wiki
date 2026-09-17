@@ -63,7 +63,7 @@ let spikes = network.step(&stimuli, &modulators).unwrap();
 neuromod = "0.6.0"
 ```
 
-> `0.6.0` reaches crates.io when its tag lands. Until then the newest published release is `0.5.2` — depend on the git repository if you need the 0.6.0 API before the release.
+> `0.6.0` is published on [crates.io](https://crates.io/crates/neuromod) (2026-09-17) — the newest release. `0.5.2` predates the wired R-STDP API.
 
 ## License
 
