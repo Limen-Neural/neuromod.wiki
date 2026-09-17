@@ -2,30 +2,24 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-
 | Term | Meaning here |
 |------|----------------|
-| **SpikingNetwork** | Dual-bank LIF+Izh engine with step() |
-| **StepError** | Input length validation failure |
-| **NeuroModulators** | DA / 5-HT / ACh / NE state |
+| **SpikingNetwork** | Dual-bank LIF+Izh engine with `step()` |
+| **StepError** | Failure-atomic step failures: `InputLenMismatch`, `NonFiniteStimulus`, `NonFiniteModulator`, `StepCounterExhausted` |
+| **NeuroModulators** | DA / 5-HT / ACh / NE state (dimensionless `0.0..=1.0` levels) |
 | **GenericReward** | Downstream reward trait |
 | **STDP** | Spike-timing-dependent plasticity |
-| **R-STDP** | Reward-modulated STDP |
-| **EligibilityTrace** | Credit assignment buffer for R-STDP |
+| **R-STDP** | Reward-modulated STDP (wired into the engine since 0.6.0) |
+| **EligibilityTrace** | Per-synapse credit buffer for R-STDP |
+| **RmStdpConfig** | R-STDP hyperparameters (normalized on the way in) |
 | **WEIGHT_BUDGET** | L1 weight normalization target |
 | **GIF / FHN / HH** | Neuron model families |
+| **SparseGifHiddenLayer** | SoA sparse GIF bank with seeded SplitMix64 topology |
 | **LIM-9** | Org boundary matrix program |
-| **SignalProfile** | Maps external signals → modulator levels (0.5.0) |
-| **MSRV** | Minimum Supported Rust Version (1.97.1 for 0.5.2) |
+| **SignalProfile** | Maps external signals → modulator levels; units documented in `docs/signal-units.md`; `hardware_calibrated()` deprecated since 0.6.0 |
+| **MSRV** | Minimum Supported Rust Version (1.98.1 for 0.6.0) |
 | **UnitReward** | Built-in mean-signal `GenericReward` for demos/tests |
-
 
 ---
 
-*Last updated: August 12, 2026*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
-*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*
+*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*

@@ -2,34 +2,31 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-
 ## Classical Hebbian STDP
 
 **Module:** `hebbian` (`apply_classical_stdp`, `StdpParams`, `HebbianIzhikevichNetwork`)
 
-Pre-before-post → LTP; post-before-pre → LTD (standard timing rules).
+Pre-before-post → LTP; post-before-pre → LTD (standard timing rules). `HebbianIzhikevichNetwork::update_weights` **skips neurons without spike history**: a pair is updated only when both `last_spike_time` values are non-negative, so unspiked neurons never distort a weight.
 
 Example: `cargo run --example hebbian_learning`.
 
-## Reward-modulated STDP (R-STDP)
+## Reward-modulated STDP (R-STDP) — wired into the engine
 
-**Module:** `rm_stdp`
+**Module:** `rm_stdp` · **Wired in 0.6.0** (see [ADR 002](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/002-wire-eligibility-traces.md)).
 
 | Symbol | Role |
 |--------|------|
-| `EligibilityTrace` | Standalone eligibility / credit buffer (not auto-wired into engine `apply_stdp`) |
-| `RmStdpConfig` | Config |
-| `RM_STDP_TAU_PLUS/MINUS` | Time constants (default 20) |
-| `RM_STDP_A_PLUS/MINUS` | Amplitudes (0.01 / 0.012) |
-| `RM_STDP_W_MIN/MAX` | Weight clamps |
+| `EligibilityTrace` | Per-synapse credit buffer: `new` / `kernel` / `accumulate` / `decay` / `reset` |
+| `RmStdpConfig` | Hyperparameters: `tau_eligibility`, `reward_lr`, `w_min`, `w_max` (normalized on the way in via `weight_bounds`, `effective_reward_lr`, `effective_tau_eligibility`) |
+| `RM_STDP_TAU_ELIGIBILITY` / `RM_STDP_REWARD_LR` / `RM_STDP_W_MIN` / `RM_STDP_W_MAX` | Published defaults behind the guards |
 
-`EligibilityTrace::decay` is unit-tested (coverage added post-0.5.0 tag in #62).
+Every `SpikingNetwork::step` runs `apply_stdp`: each `LifNeuron`'s eligibility vector (one trace per input channel) **decays and accumulates on every step regardless of dopamine** — a coincidence is recorded once, on the step it happens, and stale `last_spike_time` values are never re-applied. Only the trace → weight conversion is gated on the dopamine-derived learning rate, so reward arriving *after* a coincidence still pays for it. Exactly-zero weights stay unconnected; a non-finite trace value is cleared rather than paid out. `set_rm_stdp_config` re-`tau`s existing traces without wiping accumulated values.
 
-Engine STDP paths during `step` are influenced by modulator state (e.g. dopamine gating). Full training loops live in **plasticity-lab** / **SynapticDistill.jl** — neuromod only provides primitives.
+`EligibilityTrace::kernel` returns `0.0` for non-finite `Δt` — no usable timing, no credit.
 
-Example: `cargo run --example rstdp_demo`.
+Example: `cargo run --example rstdp_demo` (prints real measured trace/weight numbers).
+
+Full training loops live in **plasticity-lab** / **SynapticDistill.jl** — neuromod only provides primitives.
 
 ## Related
 
@@ -37,11 +34,6 @@ Example: `cargo run --example rstdp_demo`.
 - [Neuromodulators](Neuromodulators)
 - [Ecosystem Boundaries](Ecosystem-Boundaries)
 
-
 ---
 
-*Last updated: August 12, 2026*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
-*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*
+*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*

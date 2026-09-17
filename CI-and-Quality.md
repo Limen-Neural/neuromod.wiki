@@ -2,24 +2,32 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-
 ## GitHub Actions
 
 | Workflow | Role |
 |----------|------|
-| `ci.yml` | Core gate: **Linux / macOS / Windows** matrix for build, clippy, tests; Linux-only fmt, cargo-hack feature powerset, domain-agnostic docs check; rust-cache + paths-filter for nextest/hack |
+| `ci.yml` | Core gate: **Linux / macOS / Windows** matrix for build, clippy, tests; Linux-only fmt, cargo-hack feature powerset, WASM entropy feature check, domain-agnostic docs check, dependency audit, examples smoke, benchmarks compile, package dry run, crates.io standalone demo |
 | `coverage.yml` | Codecov via `cargo-llvm-cov` + Test Analytics (JUnit / nextest); uses repo `CODECOV_TOKEN` (tokenless fails HTTP 400); `fail_ci_if_error: false` so upload is non-blocking |
 | `audit.yml` | `rustsec/audit-check` + Trivy |
 | `codeql.yml` | CodeQL |
-| `docker.yml` | Dual-push example runtime image to **Docker Hub** and **GHCR** on `main`; PR job verifies example binaries in the image |
-| `qodana_code_quality.yml` | JetBrains Qodana (PR/push to `main`, `releases/*`) |
+| `docker.yml` | Dual-push example runtime image to **Docker Hub** and **GHCR** on `main`; PR job verifies example binaries in the image; publish requires full `X.Y.Z` crate version for tags |
 | `reviewdog.yml` | Inline PR comments (clippy / rustfmt) |
 
-There is **no** `sentry-release.yml` as of **0.5.2** (removed with the optional library Sentry feature).
+There is **no** `sentry-release.yml` (removed with the optional library Sentry feature).
 
 Dependabot covers Cargo, Actions, and Docker (`.github/dependabot.yml`).
+
+## DeepSource
+
+`.deepsource.toml` enables the **Rust** and **secrets** analyzers.
+
+## MSRV lockstep
+
+`ci.yml` verifies that `Cargo.toml` `rust-version`, `rust-toolchain.toml` `channel`, and the workflow's own `toolchain:` pin stay identical — **1.98.1** everywhere. A bump of only one pin cannot pass.
+
+## Doctests gate release candidates
+
+`cargo test --locked --all-features` runs unit tests **and doctests** unconditionally — workflow, toolchain, and docs-only changes are all release inputs, so every release candidate is doctest-validated.
 
 ## Local quality
 
@@ -47,14 +55,14 @@ docker run --rm neuromod:runtime ls /usr/local/bin
 docker build --target builder -t neuromod:builder .
 ```
 
-Published images (on `main` after tag / dual-push):
+Published images (on `main` / dual-push):
 
 ```bash
 # Docker Hub
-docker pull pelon23/neuromod:latest
+docker pull pelon23/neuromod:0.6.0
 
 # GitHub Container Registry
-docker pull ghcr.io/limen-neural/neuromod:latest
+docker pull ghcr.io/limen-neural/neuromod:0.6.0
 ```
 
 Tags typically include full SHA, crate version `X.Y.Z`, and `latest`. Package visibility on GHCR may need org settings for public pulls.
@@ -69,11 +77,6 @@ Dashboard: https://codecov.io/gh/Limen-Neural/neuromod
 - [Benchmarks](Benchmarks)
 - [Release Notes](Release-Notes)
 
-
 ---
 
-*Last updated: August 12, 2026*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
-*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*
+*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*

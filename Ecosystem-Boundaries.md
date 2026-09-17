@@ -2,23 +2,20 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-
-Canonical: [docs/neuromod-boundary-matrix.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/neuromod-boundary-matrix.md) (LIM-9 / #11 / #25).  
-Also: [org-modularization.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/org-modularization.md), [ADR 001](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/001-traits-in-neuromod.md) (shared traits live here).
+Canonical: [docs/neuromod-boundary-matrix.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/neuromod-boundary-matrix.md) (LIM-9 / #11 / #25).
+Also: [org-modularization.md](https://github.com/Limen-Neural/neuromod/blob/main/docs/org-modularization.md), [ADR 001](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/001-traits-in-neuromod.md) (shared traits live here), [ADR 002](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/002-wire-eligibility-traces.md) (eligibility traces wired into the engine).
 
 ## Layer role
 
 | Layer | Responsibility | Examples |
 |-------|----------------|----------|
 | **Core library** | Dynamics, modulators, plasticity primitives | **neuromod** |
-| **Supervisor / app** | Encoding, topology, training, IPC, daemon, reward | axon-encoder, synaptic-mesh, plasticity-lab, corpus-ipc, brainstem-daemon, thalamic-relay, limbic-critic |
+| **Supervisor / app** | Encoding, topology, training, IPC, daemon, reward | axon-encoder, synaptic-wiring, plasticity-lab, corpus-ipc, brainstem-daemon, thalamic-relay, limbic-critic |
 | **Deployment / hardware** | Export, fixed-point, UART, HDL | silicon-bridge, silicon-hdl, Spikenaut-Hardware |
 
 ## Owns
 
-- Neuron models (Lapicque, LIF, GIF, Izhikevich, FHN, HH)
+- Neuron models (Lapicque, LIF, GIF, Izhikevich, FHN, HH) + `SparseGifHiddenLayer`
 - `SpikingNetwork` / `StepError`
 - `NeuroModulators`, `SignalProfile`, `Observation`, `GenericReward`, `UnitReward`, `apply_neuromodulation`
 - Classical STDP + R-STDP primitives (`EligibilityTrace`, `RmStdpConfig`, …)
@@ -29,7 +26,7 @@ Also: [org-modularization.md](https://github.com/Limen-Neural/neuromod/blob/main
 | Concern | Owner |
 |---------|--------|
 | Sensory `Encoder` suite | axon-encoder |
-| Topology / delays / mesh | synaptic-mesh |
+| Topology / delays / mesh | synaptic-wiring |
 | Reward shaping / environments | limbic-critic |
 | Full training loops | plasticity-lab / SynapticDistill.jl |
 | IPC | corpus-ipc |
@@ -57,11 +54,6 @@ Historical “spikenaut” / mining / HFT naming cleaned in **0.5.0**. `GenericR
 - [Architecture](Architecture)
 - [Release Notes](Release-Notes)
 
-
 ---
 
-*Last updated: August 12, 2026*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
-*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*
+*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*

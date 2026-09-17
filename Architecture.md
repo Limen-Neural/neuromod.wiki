@@ -2,9 +2,6 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-
 ## Layer role
 
 `neuromod` is the **core SNN library** in the Limen-Neural stack: dynamics and plasticity building blocks for supervisors, trainers, and hardware exporters to depend on.
@@ -13,24 +10,31 @@
 
 | Field | Role |
 |-------|------|
-| `neurons: Vec<LifNeuron>` | LIF bank |
+| `neurons: Vec<LifNeuron>` | LIF bank (each carries `weights` + `eligibility: Vec<EligibilityTrace>`) |
 | `iz_neurons: Vec<IzhikevichNeuron>` | Izhikevich bank |
-| `modulators` | Cached modulator state |
-| `global_step` | STDP timing counter |
+| `modulators` | Cached modulator snapshot (stored after preflight) |
+| `global_step: i64` | STDP timing counter, steps `0..=i64::MAX` (`-1` = never spiked) |
 | `num_channels` | Expected stimulus length |
 | `input_spike_times` / `predictive_state` | Pre times + EMA of inputs |
+| `stdp_config: RmStdpConfig` | R-STDP hyperparameters (`set_rm_stdp_config` updates traces too) |
 
-Weights initialize **blank** (zeros) — no hardcoded domain topology.
+Weights initialize **blank** (zeros) — no hardcoded domain topology. `reset()` clears both neuron banks (LIF membrane/spike state + eligibility values; Izhikevich voltage/recovery/spike state), the clock, timestamps, and predictive state; learned weights and neuron parameters are preserved.
 
-## Step pipeline (summary)
+## Step pipeline (`SpikingNetwork::step`)
 
-1. Validate input length  
-2. Apply neuromodulation to thresholds / sensitivity  
-3. Update predictive EMA / surprise-related input state  
-4. Integrate membranes (LIF + Izh)  
-5. Detect spikes; lateral inhibition  
-6. Plasticity (STDP paths gated by modulators)  
-7. Weight budget normalization (`WEIGHT_BUDGET` ≈ 2.0 L1 target)
+`step` is a thin wrapper over `step_with_rng(..., &mut rand::rng())`; the work is decomposed into phase helpers (see [SpikingNetwork](SpikingNetwork)):
+
+1. **Preflight** — length check + non-finite stimulus/modulator scan (allocation-free); `StepCounterExhausted` on `global_step < 0` or would-overflow
+2. `retune_lif_from_modulators` — recompute LIF `decay_rate` / soft-update `threshold` from modulators
+3. `update_predictive_errors` — per-channel EMA of `|stimuli|` + surprise
+4. `encode_input_spikes` — Bernoulli trials on channels with `|stimuli| > 0.01` (the RNG-injected path)
+5. `integrate_lif_bank` — weighted stimuli + surprise
+6. `fire_lif_and_inhibit` — `check_fire`, lateral inhibition on non-firers
+7. `apply_stdp` — decay + accumulate every eligibility trace (dopamine only gates trace → weight conversion)
+8. `renormalize_lif_weights` — L1 budget, then clamp to `RmStdpConfig` bounds (bounds take precedence; zero weights left alone)
+9. `drive_izhikevich_bank` — mean LIF membrane + dopamine → each Izh neuron
+
+Any `Err` is failure-atomic: returned before the counter increments, before the modulator snapshot, and before any RNG draw.
 
 ## Module map
 
@@ -40,16 +44,20 @@ src/
 ├── lif.rs              # LifNeuron, PoissonEncoder
 ├── lapicque.rs, gif.rs, izhikevich.rs
 ├── fitzhugh_nagumo.rs, hodgkin_huxley.rs
+├── gif_layer/          # SparseGifHiddenLayer (SoA sparse GIF bank)
 ├── modulators.rs
-├── hebbian/            # classical STDP
-└── rm_stdp.rs          # R-STDP / eligibility
+├── hebbian/            # classical STDP (standalone)
+└── rm_stdp.rs          # R-STDP / eligibility (wired into engine)
 ```
 
 ## Planning docs (in-repo)
 
 - [Boundary matrix](https://github.com/Limen-Neural/neuromod/blob/main/docs/neuromod-boundary-matrix.md)
 - [Org modularization](https://github.com/Limen-Neural/neuromod/blob/main/docs/org-modularization.md)
+- [RNG inventory](https://github.com/Limen-Neural/neuromod/blob/main/docs/rng.md)
+- [Signal unit conventions](https://github.com/Limen-Neural/neuromod/blob/main/docs/signal-units.md)
 - [ADR 001 — traits in neuromod](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/001-traits-in-neuromod.md)
+- [ADR 002 — wire eligibility traces](https://github.com/Limen-Neural/neuromod/blob/main/docs/adr/002-wire-eligibility-traces.md)
 
 ## Related
 
@@ -57,11 +65,6 @@ src/
 - [SpikingNetwork](SpikingNetwork)
 - [Release Notes](Release-Notes)
 
-
 ---
 
-*Last updated: August 12, 2026*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Package tip reference: `328ea9c` (main @ 0.5.2 + #97/#98; tag v0.5.2 = `ef9fba8`)*
-*Cubic: [page-intro](https://www.cubic.dev/wiki/Limen-Neural/neuromod?page=page-intro)*
-*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `328ea9c`*
+*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*
