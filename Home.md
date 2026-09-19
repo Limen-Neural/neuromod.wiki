@@ -7,7 +7,7 @@
 | | |
 |--|--|
 | **Version** | **0.6.0** ([release notes](Release-Notes)) |
-| **Tip (main)** | `1067c17` (0.6.0 + September fixes) |
+| **Tip (main)** | `f0c0942` (0.6.0 + September fixes) |
 | **MSRV** | 1.98.1 · **Edition** 2024 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/neuromod |
@@ -71,4 +71,6 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*
+*Last updated: September 18, 2026 · Package tip: `f0c0942` (main, 0.6.0 + September fixes) · Devin (Cognition)*
+
+*Devin DeepWiki: [neuromod](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main) @ `f0c0942`*

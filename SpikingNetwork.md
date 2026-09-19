@@ -85,4 +85,4 @@ Public re-exports: `SpikingNetwork`, `StepError`, `NonFiniteClass` from `neuromo
 
 ---
 
-*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*
+*Last updated: September 18, 2026 · Package tip: `f0c0942` (main, 0.6.0 + September fixes) · Devin (Cognition)*

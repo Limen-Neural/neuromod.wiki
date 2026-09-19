@@ -2,7 +2,7 @@
 
 ![Wiki hero](assets/hero-16x9.jpg)
 
-Grounded in package **main** @ `1067c17` (crate **0.6.0**).
+Grounded in package **main** @ `f0c0942` (crate **0.6.0**).
 Canonical changelog: [CHANGELOG.md](https://github.com/Limen-Neural/neuromod/blob/main/CHANGELOG.md).
 
 | Pin | Value |
@@ -12,7 +12,7 @@ Canonical changelog: [CHANGELOG.md](https://github.com/Limen-Neural/neuromod/blo
 | Edition | 2024 |
 | License | **MIT OR Apache-2.0** (dual; GPL removed in 0.5.0) |
 | docs.rs | https://docs.rs/neuromod |
-| Wiki tip (main) | `1067c17` |
+| Wiki tip (main) | `f0c0942` |
 
 > `0.6.0` is published on [crates.io](https://crates.io/crates/neuromod) (2026-09-17) — it is the newest release. The `0.6.0` APIs below are the current stable API.
 
@@ -55,7 +55,7 @@ Reward-modulated STDP wired into the engine learning path. **Breaking** for down
 
 ### Links
 
-- Tip (main): [`1067c17`](https://github.com/Limen-Neural/neuromod/commit/1067c1741994e9073c090f4abe824d492e8450bf)
+- Tip (main): [`f0c0942`](https://github.com/Limen-Neural/neuromod/commit/f0c0942)
 - Changelog: [CHANGELOG.md](https://github.com/Limen-Neural/neuromod/blob/main/CHANGELOG.md)
 - Prior release: [v0.5.2](https://github.com/Limen-Neural/neuromod/releases/tag/v0.5.2)
 
@@ -85,7 +85,7 @@ Docs, CI, and packaging hygiene. Published to [crates.io](https://crates.io/crat
 ### Links
 
 - Tag commit: [`ef9fba8`](https://github.com/Limen-Neural/neuromod/commit/ef9fba8)
-- Tip (main): [`328ea9c`](https://github.com/Limen-Neural/neuromod/commit/328ea9c)
+- Tip (main): [`f0c0942`](https://github.com/Limen-Neural/neuromod/commit/f0c0942)
 - Changelog: [CHANGELOG.md @ v0.5.2](https://github.com/Limen-Neural/neuromod/blob/v0.5.2/CHANGELOG.md)
 - Prior release: [v0.5.1](https://github.com/Limen-Neural/neuromod/releases/tag/v0.5.1)
 
@@ -174,4 +174,4 @@ mods.add_norepinephrine(0.1); // not add_stress
 
 ---
 
-*Last updated: September 16, 2026 · Package tip: `1067c17` (main, 0.6.0 + September fixes) · KAI*
+*Last updated: September 18, 2026 · Package tip: `f0c0942` (main, 0.6.0 + September fixes) · Devin (Cognition)*
