@@ -1,4 +1,4 @@
-<!-- DeepWiki source=Limen-Neural/neuromod branch=main locale=en commit=f0c09427 generated_at=2026-09-19T01:13:54.866141 -->
+<!-- Wiki Keeper refresh: code main @ 1aaf21b (0.7.0). Prior DeepWiki mirror was f0c09427 / 2026-09-19. -->
 
 # Examples, Benchmarks, and Testing
 
@@ -104,3 +104,11 @@ The crate utilizes a comprehensive testing strategy combining unit tests, doc te
 Numerical correctness for biophysical models like Hodgkin-Huxley is verified against Python-generated reference fixtures stored in `tests/reference/`. Additional test coverage includes serde backward-compatibility checks and step-counter overflow semantics.
 
 For a full breakdown of the test suites, CI test profiles, and reference fixture generation, see [Test Strategy and Reference Data](#7.3).
+
+
+## Child pages
+
+- [7.1 Example Programs](7.1-Example-Programs)
+- [7.2 Performance Benchmarks](7.2-Performance-Benchmarks)
+- [7.3 Test Strategy and Reference Data](7.3-Test-Strategy-and-Reference-Data)
+- [7.4 Reference Parity and Interop Harnesses](7.4-Reference-Parity-and-Interop-Harnesses)

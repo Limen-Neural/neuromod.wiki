@@ -1,4 +1,4 @@
-<!-- DeepWiki source=Limen-Neural/neuromod branch=main locale=en commit=f0c09427 generated_at=2026-09-19T01:13:54.866141 -->
+<!-- Wiki Keeper refresh: code main @ 1aaf21b (0.7.0). Prior DeepWiki mirror was f0c09427 / 2026-09-19. -->
 
 # Overview
 

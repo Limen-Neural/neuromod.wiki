@@ -1,5 +1,6 @@
-## neuromod DeepWiki
+## neuromod
 
+- [Home](Home)
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
 - [1.2. Architecture and Ecosystem Boundaries](1.2-Architecture-and-Ecosystem-Boundaries)
@@ -25,9 +26,11 @@
 - [7.1. Example Programs](7.1-Example-Programs)
 - [7.2. Performance Benchmarks](7.2-Performance-Benchmarks)
 - [7.3. Test Strategy and Reference Data](7.3-Test-Strategy-and-Reference-Data)
+- [7.4. Reference Parity and Interop Harnesses](7.4-Reference-Parity-and-Interop-Harnesses)
 - [8. CI/CD and Infrastructure](8-CICD-and-Infrastructure)
 - [8.1. CI Pipeline and Code Quality](8.1-CI-Pipeline-and-Code-Quality)
 - [8.2. Coverage, Security Auditing, and Dependencies](8.2-Coverage-Security-Auditing-and-Dependencies)
 - [8.3. Dev Container and Agent Tooling](8.3-Dev-Container-and-Agent-Tooling)
+- [8.4. Release and Publishing Automation](8.4-Release-and-Publishing-Automation)
 - [9. Architecture Decision Records and Design Docs](9-Architecture-Decision-Records-and-Design-Docs)
 - [10. Glossary](10-Glossary)

@@ -8,38 +8,42 @@
 
 **Biologically grounded Rust SNN primitives — LIF/Izhikevich `SpikingNetwork`, neuromodulators, STDP building blocks, standalone neuron models, and the `SparseGifHiddenLayer`.**
 
-
-
-
 | | |
 |--|--|
-| **Version** | **0.6.0** (release notes) |
-| **Tip (main)** | `f0c0942` (0.6.0 + September fixes) |
+| **Version** | **0.7.0** (`Cargo.toml`; tag `v0.7.0`) |
+| **Tip (main)** | `1aaf21b` |
 | **MSRV** | 1.98.1 · **Edition** 2024 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/neuromod |
 | **docs.rs** | https://docs.rs/neuromod |
+| **Live wiki** | https://github.com/Limen-Neural/neuromod/wiki |
 
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `f0c09427`, branch `main`) by **Devin (Cognition)** against `main` @ `f0c0942`.
-> Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main)
+> [!IMPORTANT]
+> **Wiki refreshed to main @ `1aaf21b` (0.7.0 + post-tag engine allocation work).** Code always wins over DeepWiki/Notion.
+> - **`StepError` grew two variants** (breaking for exhaustive `match`): `CheckpointShapeMismatch { field, expected, got }` (`ChannelVector`) and `NonFinitePredictiveState { index, class }` — checked before mutation or RNG draw on all four step entry points (`src/engine.rs`).
+> - **`SparseGifHiddenLayer` live numeric validation** — `GifLayerError` gains `NonFiniteParam` / `NonFiniteWeight` / `NonFiniteInput` / `NumericOverflow`; constructors and `step`/`step_into` reject non-finite inputs before state mutation.
+> - **Corinth parity fixtures** committed under `tests/reference/corinth_gif_parity.json` (upstream `rmems/corinth-canal` @ `8e54e234…`); offline replay in `src/gif_layer/layer_corinth_parity_tests.rs`. NIR→`LapicqueNeuron` smoke lives in excluded workspace `tests/reference/nir_huggingface/`.
+> - **Distribution**: crates.io library only; production container / Docker Hub / GHCR publishing removed. VS Code `.devcontainer/` retained. Trusted crates.io publish on `v*` tags (`.github/workflows/publish.yml`); Linear release sync (`.github/workflows/linear-release.yml`).
+> - **Perf (#197)**: per-step engine path reserves spike output, reuses firing flags, and precomputes channel drive; gated by `tests/engine_allocations.rs`.
+> - DeepWiki structure also lists pages **7.4**, **8.4**, **9.1**, **9.2** — mirrored here as [7.4](7.4-Reference-Parity-and-Interop-Harnesses) and [8.4](8.4-Release-and-Publishing-Automation); ADR/docs stay on [9](9-Architecture-Decision-Records-and-Design-Docs).
 
 ## Start here
 
 | Section | What's inside |
 |---------|---------------|
-| [1. Overview](1-Overview) | The neuromod crate provides biologically grounded Spiking Neural Network (SNN) primitives for the Rust ecosyst… |
-| [2. Core Engine: SpikingNetwork](2-Core-Engine-SpikingNetwork) | The SpikingNetwork is the central orchestrator of the neuromod crate src/lib.rs:3-5. It implements a topol… |
-| [3. Standalone Neuron Models](3-Standalone-Neuron-Models) | The neuromod crate provides four research-grade neuron models as standalone entities. While the core SpikingNe… |
-| [4. Sparse GIF Hidden Layer](4-Sparse-GIF-Hidden-Layer) | The SparseGifHiddenLayer structure provides a structure-of-arrays (SoA) bank of Generalized Integrate-and-Fire… |
-| [5. Neuromodulation System](5-Neuromodulation-System) | The neuromod crate implements a biologically grounded neuromodulation framework that dynamically adjusts netwo… |
-| [6. Plasticity and Learning](6-Plasticity-and-Learning) | The neuromod crate implements two primary plasticity sub-systems: Classical Hebbian STDP and Reward-Modulated… |
-| [7. Examples, Benchmarks, and Testing](7-Examples-Benchmarks-and-Testing) | This page provides a high-level overview of the runnable example programs, the Criterion performance benchmark… |
-| [8. CI/CD and Infrastructure](8-CICD-and-Infrastructure) | This section provides a high-level overview of the automation, containerization, and quality assurance infrast… |
-| [9. Architecture Decision Records and Design Docs](9-Architecture-Decision-Records-and-Design-Docs) | This page documents the formal design decisions, organizational standards, and architectural boundaries govern… |
-| [10. Glossary](10-Glossary) | This page provides technical definitions for codebase-specific terms, biological concepts, and architectural c… |
+| [1. Overview](1-Overview) | What neuromod is and is not |
+| [2. Core Engine: SpikingNetwork](2-Core-Engine-SpikingNetwork) | LIF + Izhikevich banks, step contract |
+| [3. Standalone Neuron Models](3-Standalone-Neuron-Models) | HH, FHN, Lapicque, GIF (not engine banks) |
+| [4. Sparse GIF Hidden Layer](4-Sparse-GIF-Hidden-Layer) | SoA GIF layer, CSR fan-in, parity |
+| [5. Neuromodulation System](5-Neuromodulation-System) | `NeuroModulators`, reward traits |
+| [6. Plasticity and Learning](6-Plasticity-and-Learning) | Classical STDP and R-STDP |
+| [7. Examples, Benchmarks, and Testing](7-Examples-Benchmarks-and-Testing) | Examples, Criterion, reference harnesses |
+| [8. CI/CD and Infrastructure](8-CICD-and-Infrastructure) | CI, coverage, publish, Linear |
+| [9. Architecture Decision Records and Design Docs](9-Architecture-Decision-Records-and-Design-Docs) | ADRs, boundary matrix, RNG, units |
+| [10. Glossary](10-Glossary) | Terms |
 
 <details>
-<summary><b>Full index</b> — 31 pages</summary>
+<summary><b>Full index</b></summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
@@ -66,10 +70,12 @@
 - [7.1. Example Programs](7.1-Example-Programs)
 - [7.2. Performance Benchmarks](7.2-Performance-Benchmarks)
 - [7.3. Test Strategy and Reference Data](7.3-Test-Strategy-and-Reference-Data)
+- [7.4. Reference Parity and Interop Harnesses](7.4-Reference-Parity-and-Interop-Harnesses)
 - [8. CI/CD and Infrastructure](8-CICD-and-Infrastructure)
 - [8.1. CI Pipeline and Code Quality](8.1-CI-Pipeline-and-Code-Quality)
 - [8.2. Coverage, Security Auditing, and Dependencies](8.2-Coverage-Security-Auditing-and-Dependencies)
 - [8.3. Dev Container and Agent Tooling](8.3-Dev-Container-and-Agent-Tooling)
+- [8.4. Release and Publishing Automation](8.4-Release-and-Publishing-Automation)
 - [9. Architecture Decision Records and Design Docs](9-Architecture-Decision-Records-and-Design-Docs)
 - [10. Glossary](10-Glossary)
 
@@ -77,6 +83,4 @@
 
 ---
 
-*Last updated: 2026-09-18*
-*Updated by: Devin (Cognition)*
-*Package tip reference: `f0c0942` (main)*
+*Last updated: 2026-10-14 · Wiki Keeper (Grok Bot) · code `1aaf21b`*

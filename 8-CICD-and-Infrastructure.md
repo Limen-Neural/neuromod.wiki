@@ -1,4 +1,4 @@
-<!-- DeepWiki source=Limen-Neural/neuromod branch=main locale=en commit=f0c09427 generated_at=2026-09-19T01:13:54.866141 -->
+<!-- Wiki Keeper refresh: code main @ 1aaf21b (0.7.0). Prior DeepWiki mirror was f0c09427 / 2026-09-19. -->
 
 # CI/CD and Infrastructure
 
@@ -16,7 +16,7 @@ The following files were used as context for generating this wiki page:
 
 
 
-This section provides a high-level overview of the automation, containerization, and quality assurance infrastructure for the `neuromod` crate. The project employs a "shift-left" security and quality strategy, utilizing pinned GitHub Actions, multi-stage Docker builds, and extensive linting to ensure the reliability of biologically grounded neural primitives.
+This section provides a high-level overview of the automation, containerization, and quality assurance infrastructure for the `neuromod` crate. The project employs a "shift-left" security and quality strategy, utilizing pinned GitHub Actions, an optional VS Code `.devcontainer/`, and extensive linting to ensure the reliability of biologically grounded neural primitives.
 
 ### Automation Strategy Overview
 
@@ -37,6 +37,9 @@ graph TD
         COV[".github/workflows/coverage.yml"]
         AUDIT[".github/workflows/audit.yml"]
         CODEQL[".github/workflows/codeql.yml"]
+        PUB[".github/workflows/publish.yml"]
+        LIN[".github/workflows/linear-release.yml"]
+        RD[".github/workflows/reviewdog.yml"]
     end
 
     subgraph "Code Entities & Tools"
@@ -148,3 +151,19 @@ graph LR
     CODEQL_GH --> GH_ACTIONS
 ```
 **Sources:** [.devcontainer/Dockerfile:1-14](), [AGENTS.md:1-95](), [.devin/blueprint.yaml:1-35](), [.github/workflows/ci.yml:1-196](), [.github/workflows/coverage.yml:1-77](), [.github/workflows/audit.yml:1-49](), [.github/workflows/codeql.yml:1-36]().
+
+
+---
+
+### Release and publishing
+Tagged releases (`v*`) run trusted crates.io publishing (`.github/workflows/publish.yml`) after tag/commit verification scripts, and Linear issue sync (`.github/workflows/linear-release.yml`). Production container / Docker Hub / GHCR publishing was **removed** in 0.7.0; the library ships on crates.io only. See [8.4 Release and Publishing Automation](8.4-Release-and-Publishing-Automation).
+
+CI also verifies Corinth parity fixture regeneration and the NIR Hugging Face interop smoke on Linux (see [7.4](7.4-Reference-Parity-and-Interop-Harnesses)).
+
+
+### Child pages
+
+- [8.1 CI Pipeline and Code Quality](8.1-CI-Pipeline-and-Code-Quality)
+- [8.2 Coverage, Security Auditing, and Dependencies](8.2-Coverage-Security-Auditing-and-Dependencies)
+- [8.3 Dev Container and Agent Tooling](8.3-Dev-Container-and-Agent-Tooling)
+- [8.4 Release and Publishing Automation](8.4-Release-and-Publishing-Automation)
