@@ -1,5 +1,8 @@
 # neuromod
 
+![Banner](images/banner.jpg)
+
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/neuromod?branch=main)
 
 ![Wiki hero](assets/hero-16x9.jpg)
