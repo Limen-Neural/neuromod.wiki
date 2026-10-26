@@ -65,7 +65,7 @@ The crate avoids domain-specific logic such as reward shaping for specific envir
 Stochastic paths such as Poisson spike encoding support a caller-injected generator via `SpikingNetwork::step_with_rng` and `PoissonEncoder::encode_with_rng` [README.md:27-27](), [src/lib.rs:29-31](). This enables exact replay runs without mutating network state or relying solely on thread-local state [README.md:27-27]().
 
 #### 4. Pure Computation & Performance
-`neuromod` is a pure computation library without async runtimes or network dependencies [README.md:13-16](). Performance is targeted via Rust 1.98.1 MSRV and Edition 2024 [README.md:83-84]().
+`neuromod` is a pure computation library without async runtimes or network dependencies [README.md:13-16](). Performance is targeted via Rust 1.99.0 MSRV and Edition 2024 [README.md:83-84]().
 
 **Engine Architecture Overview**
 ```mermaid
@@ -90,7 +90,7 @@ Sources: [src/lib.rs:20-25](), [README.md:29-37]()
 To navigate the documentation, follow the structure below:
 
 #### [Getting Started](#1.1)
-Practical onboarding: adding neuromod as a dependency, MSRV (Rust 1.98.1), edition 2024, cargo features (`default`, `wasm-js`), build profiles, running example programs, and a minimal `SpikingNetwork::new()` snippet [README.md:79-122]().
+Practical onboarding: adding neuromod as a dependency, MSRV (Rust 1.99.0), edition 2024, cargo features (`default`, `wasm-js`), build profiles, running example programs, and a minimal `SpikingNetwork::new()` snippet [README.md:79-122]().
 
 #### [Architecture and Ecosystem Boundaries](#1.2)
 Layered architecture detailing what `neuromod` owns (neuron models, `SpikingNetwork`, `NeuroModulators`, plasticity, GIF hidden layer) vs. what it excludes (encoding policies, topologies, training loops) [README.md:13-78]().

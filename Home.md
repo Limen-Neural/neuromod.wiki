@@ -10,14 +10,15 @@
 |--|--|
 | **Version** | **0.7.0** (`Cargo.toml`; tag `v0.7.0`) |
 | **Tip (main)** | `1aaf21b` |
-| **MSRV** | 1.98.1 · **Edition** 2024 |
+| **MSRV** | 1.99.0 · **Edition** 2024 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/neuromod |
 | **docs.rs** | https://docs.rs/neuromod |
 | **Live wiki** | https://github.com/Limen-Neural/neuromod/wiki |
 
 > [!IMPORTANT]
-> **Wiki refreshed to main @ `1aaf21b` (0.7.0 + post-tag engine allocation work).** Code always wins over DeepWiki/Notion.
+> **Wiki refreshed to main @ `5e958dc` (0.7.0 + post-tag engine work and the Rust 1.99.0 toolchain bump).** Code always wins over DeepWiki/Notion.
+> - **Rust 1.99.0** ([#202](https://github.com/Limen-Neural/neuromod/pull/202)): `Cargo.toml` `rust-version` (MSRV), `rust-toolchain.toml`, every CI/coverage/publish/reviewdog workflow, the dev container base image (`rust:1.99.0-slim-bookworm`), Azure template, and Devin blueprint all moved from 1.98.1 to 1.99.0 in lockstep; `.gitattributes` joined the package `exclude` list. [#201](https://github.com/Limen-Neural/neuromod/pull/201) bumped pinned `github/codeql-action` (v4.39.0) and `taiki-e/install-action` SHAs.
 > - **`StepError` grew two variants** (breaking for exhaustive `match`): `CheckpointShapeMismatch { field, expected, got }` (`ChannelVector`) and `NonFinitePredictiveState { index, class }` — checked before mutation or RNG draw on all four step entry points (`src/engine.rs`).
 > - **`SparseGifHiddenLayer` live numeric validation** — `GifLayerError` gains `NonFiniteParam` / `NonFiniteWeight` / `NonFiniteInput` / `NumericOverflow`; constructors and `step`/`step_into` reject non-finite inputs before state mutation.
 > - **Corinth parity fixtures** committed under `tests/reference/corinth_gif_parity.json` (upstream `rmems/corinth-canal` @ `8e54e234…`); offline replay in `src/gif_layer/layer_corinth_parity_tests.rs`. NIR→`LapicqueNeuron` smoke lives in excluded workspace `tests/reference/nir_huggingface/`.
@@ -81,4 +82,4 @@
 
 ---
 
-*Last updated: 2026-10-20 · Wiki Keeper (Grok Bot) · code `81cf5eb`*
+*Last updated: 2026-10-26 · Wiki Keeper (Grok Bot) · code `5e958dc`*

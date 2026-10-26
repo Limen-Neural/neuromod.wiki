@@ -208,7 +208,7 @@ A trait that allows downstream crates to implement custom reward shaping logic (
 | Acronym | Meaning | Context |
 | :--- | :--- | :--- |
 | **SNN** | Spiking Neural Network | The primary technology of the library [src/lib.rs:1](). |
-| **MSRV** | Minimum Supported Rust Version | Currently **1.98.1** [README.md:83](). |
+| **MSRV** | Minimum Supported Rust Version | Currently **1.99.0** [README.md:83](). |
 | **LTP/LTD** | Long-Term Potentiation / Long-Term Depression | Types of synaptic plasticity [src/rm_stdp.rs:17-20](). |
 | **GHCR** | GitHub Container Registry | Hosting for example runtime images (removed in 0.6.0) [CHANGELOG.md:9](). |
 | **ADR** | Architecture Decision Record | Formal design documents located in `docs/` [src/lib.rs:31-31](). |

@@ -73,7 +73,7 @@ graph TD
 ---
 
 ### CI Pipeline and Code Quality
-The primary CI pipeline, defined in `.github/workflows/ci.yml`, ensures that the codebase remains stable across `ubuntu-latest`, `macos-latest`, and `windows-latest` runners [.github/workflows/ci.yml:18](). A critical component of this pipeline is the **MSRV (Minimum Supported Rust Version) Sync Check**, which enforces that `Cargo.toml`, `rust-toolchain.toml`, and the CI YAML all agree on version `1.98.1` [.github/workflows/ci.yml:31-59]().
+The primary CI pipeline, defined in `.github/workflows/ci.yml`, ensures that the codebase remains stable across `ubuntu-latest`, `macos-latest`, and `windows-latest` runners [.github/workflows/ci.yml:18](). A critical component of this pipeline is the **MSRV (Minimum Supported Rust Version) Sync Check**, which enforces that `Cargo.toml`, `rust-toolchain.toml`, and the CI YAML all agree on version `1.99.0` [.github/workflows/ci.yml:31-59]().
 
 Key quality gates include:
 *   **Feature Powerset**: `cargo-hack` verifies that the crate compiles with every possible combination of optional features using `--feature-powerset` [.github/workflows/ci.yml:99-104]().
@@ -103,7 +103,7 @@ For details, see [Coverage, Security Auditing, and Dependencies](#8.2).
 ---
 
 ### Dev Container and Agent Tooling
-`neuromod` provides a standardized development environment through its `.devcontainer/` setup, ensuring consistency across developer machines. The `Dockerfile` within `.devcontainer/` specifies the base image (`rust:1.98.1-slim-bookworm`) and installs necessary components like `rustfmt`, `clippy`, and `llvm-tools-preview` [.devcontainer/Dockerfile:1-5](). This setup also creates a non-root `vscode` user and grants ownership of the Rust toolchain for secure and functional development [.devcontainer/Dockerfile:8-9]().
+`neuromod` provides a standardized development environment through its `.devcontainer/` setup, ensuring consistency across developer machines. The `Dockerfile` within `.devcontainer/` specifies the base image (`rust:1.99.0-slim-bookworm`) and installs necessary components like `rustfmt`, `clippy`, and `llvm-tools-preview` [.devcontainer/Dockerfile:1-5](). This setup also creates a non-root `vscode` user and grants ownership of the Rust toolchain for secure and functional development [.devcontainer/Dockerfile:8-9]().
 
 Beyond the dev container, the project includes agent-facing guides (`AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `.devin/blueprint.yaml`) that define contribution and review conventions. For instance, `AGENTS.md` outlines the project identity, overview, tools, repository map, toolchain, build/test commands, code style, testing notes, and PR conventions [AGENTS.md:1-95](). The `.devin/blueprint.yaml` file further automates the setup of common review/CI tools like `cargo-nextest`, `cargo-hack`, and `cargo-llvm-cov` for AI agents [.devin/blueprint.yaml:12-14]().
 
